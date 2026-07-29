@@ -61,7 +61,11 @@ export function formatTime(seconds: number): string {
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
 }
 
-/** Return today's date as ISO YYYY-MM-DD string */
+/** Return today's date as YYYY-MM-DD string in local timezone */
 export function getTodayDate(): string {
-  return new Date().toISOString().split('T')[0] as string
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }

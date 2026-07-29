@@ -137,13 +137,12 @@ export function useAutoSave(options: UseAutoSaveOptions): UseAutoSaveReturn {
   }, [restoreData])
 
   // Отложенное сохранение при изменениях
+  // saveData читает данные из dataRef.current, реагируем только на изменение данных
   useEffect(() => {
-    // Очищаем предыдущий таймер
     if (saveTimeoutRef.current) {
       clearTimeout(saveTimeoutRef.current)
     }
 
-    // Сохраняем через 1 секунду после изменений
     saveTimeoutRef.current = setTimeout(() => {
       saveData()
     }, 1000)
@@ -153,7 +152,9 @@ export function useAutoSave(options: UseAutoSaveOptions): UseAutoSaveReturn {
         clearTimeout(saveTimeoutRef.current)
       }
     }
-  }, [saveData, progress, currentSession, heatmap, settings])
+    // saveData стабильна (useCallback с []), её зависимости не нужны
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progress, currentSession, heatmap, settings])
 
   // Сохранение при закрытии вкладки
   useEffect(() => {

@@ -7,6 +7,8 @@ import { logger } from '../utils/logger'
 import { STORAGE_KEYS } from '../constants/storageKeys'
 import { generateId } from '../utils/id'
 
+
+
 interface SessionData {
   id: string
   date: string
@@ -54,6 +56,7 @@ export function useTypingHistory(): UseTypingHistoryReturn {
   const userRef = useRef(user)
   userRef.current = user
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const historyRef = useRef<HistoryData | null>(null)
 
   const mountedRef = useRef(true)
 
@@ -65,9 +68,10 @@ export function useTypingHistory(): UseTypingHistoryReturn {
   }, [])
 
   const debouncedSave = useCallback((historyData: HistoryData) => {
+    historyRef.current = historyData
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current)
     saveTimeoutRef.current = setTimeout(() => {
-      saveHistory(historyData, setError)
+      if (historyRef.current) saveHistory(historyRef.current, setError)
       saveTimeoutRef.current = null
     }, 500)
   }, [])
@@ -126,7 +130,7 @@ export function useTypingHistory(): UseTypingHistoryReturn {
           if (!mountedRef.current) return
           setIsOnline(isBackendAvailable())
           setError(null)
-          flushPendingSessions()
+          return flushPendingSessions()
         })
         .catch((err) => {
           if (!mountedRef.current) return

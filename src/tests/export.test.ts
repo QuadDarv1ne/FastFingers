@@ -61,7 +61,8 @@ describe('export utils', () => {
       vi.clearAllMocks()
     })
 
-    it('должен создавать и скачивать CSV файл', () => {
+    it('должен создавать и скачивать CSV файл', async () => {
+      vi.useFakeTimers()
       const data: ExportData[] = [{
         date: '2026-03-07',
         wpm: 60,
@@ -77,7 +78,11 @@ describe('export utils', () => {
 
       expect(createElementSpy).toHaveBeenCalledWith('a')
       expect(appendChildSpy).toHaveBeenCalled()
+      expect(revokeObjectURLSpy).not.toHaveBeenCalled()
+
+      await vi.advanceTimersByTimeAsync(100)
       expect(revokeObjectURLSpy).toHaveBeenCalled()
+      vi.useRealTimers()
     })
 
     it('должен использовать имя файла по умолчанию', () => {

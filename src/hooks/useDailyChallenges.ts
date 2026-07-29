@@ -96,9 +96,11 @@ export function useDailyChallenges() {
   const checkStreak = useCallback((today: string) => {
     setStreak(prev => {
       const lastDate = prev.lastPracticeDate
-      const todayDate = new Date(today + 'T00:00:00Z')
-      todayDate.setUTCDate(todayDate.getUTCDate() - 1)
-      const yesterdayStr = todayDate.toISOString().split('T')[0]
+
+      const [y = 0, m = 0, d = 0] = today.split('-').map(Number)
+      const todayLocal = new Date(y, m - 1, d)
+      todayLocal.setDate(todayLocal.getDate() - 1)
+      const yesterdayStr = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, '0')}-${String(todayLocal.getDate()).padStart(2, '0')}`
 
       let newCurrent = prev.current
       let newLongest = prev.longest

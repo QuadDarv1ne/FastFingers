@@ -217,7 +217,7 @@ export const GameModeRenderer = memo(function GameModeRenderer({
   if (view === 'admin') {
     return (
       <LazyModeRenderer modeKey="admin" MotionWrapper={StatsMotion} errorLabel={t('error.adminFailed', 'Failed to load admin panel')} onRetry={goToMain}>
-        <AdminDashboard onClose={goToMain} onNavigate={(v: string) => onSetView(v as View)} />
+        <AdminDashboard onClose={goToMain} onNavigate={(v: View) => onSetView(v)} />
       </LazyModeRenderer>
     )
   }

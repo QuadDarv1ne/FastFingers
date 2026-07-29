@@ -6,6 +6,7 @@ import { STORAGE_KEYS } from '../constants/storageKeys'
 
 const logger = createScopedLogger('cloudSync')
 const SYNC_INTERVAL = 5 * 60 * 1000 // 5 минут
+const MAX_OFFLINE_RETRIES = 3
 
 // Safe singleton pattern: reuse instance across HMR reloads to prevent listener accumulation
 const CLOUD_SYNC_INSTANCE_KEY = '__fastfingers_cloud_sync_instance__'
@@ -57,7 +58,7 @@ class CloudSyncService {
   private isSyncing = false
   private isFlushing = false
   private isOnline = true
-  private offlineCache: Array<{ type: string; data: unknown }> = []
+  private offlineCache: Array<{ type: string; data: unknown; retries?: number }> = []
   private onlineHandler: () => void
   private offlineHandler: () => void
 
@@ -84,7 +85,7 @@ class CloudSyncService {
     }
   }
 
-  async saveProgress(user: User, stats: UserStats): Promise<void> {
+  async saveProgress(user: { id: string }, stats: UserStats): Promise<void> {
     const saveId = Date.now()
     const save: CloudSave = {
       userId: user.id,
@@ -340,7 +341,7 @@ class CloudSyncService {
           case 'stats': {
             const save = item.data as CloudSave
             await this.saveProgress(
-              { id: save.userId } as User,
+              { id: save.userId },
               save.stats
             )
             break
@@ -397,8 +398,13 @@ class CloudSyncService {
             break
         }
       } catch (error) {
-        logger.error('Failed to flush cached operation, will retry:', error)
-        this.offlineCache.push(item)
+        const retryCount = (item.retries ?? 0) + 1
+        if (retryCount <= MAX_OFFLINE_RETRIES) {
+          logger.error(`Failed to flush cached operation (attempt ${retryCount}/${MAX_OFFLINE_RETRIES}), will retry:`, error)
+          this.offlineCache.push({ ...item, retries: retryCount })
+        } else {
+          logger.error(`Dropping cached operation after ${MAX_OFFLINE_RETRIES} failed attempts:`, error)
+        }
       }
     }
 

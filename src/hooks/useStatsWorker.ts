@@ -53,6 +53,7 @@ export function useStatsWorker(): UseStatsWorkerReturn {
   const messageIdRef = useRef(0)
   const isReadyRef = useRef(false)
   const isBusyRef = useRef(false)
+  const pendingCountRef = useRef(0)
 
   // Инициализация воркера
   useEffect(() => {
@@ -73,6 +74,7 @@ export function useStatsWorker(): UseStatsWorkerReturn {
           setError(errorMsg)
           pendingMap.forEach(({ reject }) => reject(new Error(errorMsg)))
           pendingMap.clear()
+          pendingCountRef.current = 0
           isBusyRef.current = false
           setIsBusy(false)
           return
@@ -84,9 +86,13 @@ export function useStatsWorker(): UseStatsWorkerReturn {
             pendingMap.delete(messageId)
             timeoutsMap.delete(messageId)
             pending.resolve(payload)
-            isBusyRef.current = false
-            setIsBusy(false)
           }
+          pendingCountRef.current = Math.max(0, pendingCountRef.current - 1)
+        }
+
+        if (pendingCountRef.current === 0) {
+          isBusyRef.current = false
+          setIsBusy(false)
         }
       }
 
@@ -140,6 +146,7 @@ export function useStatsWorker(): UseStatsWorkerReturn {
       const messageId = messageIdRef.current++
       pendingPromises.current.set(messageId, { resolve: resolve as (value: unknown) => void, reject })
 
+      pendingCountRef.current++
       isBusyRef.current = true
       setIsBusy(true)
       setError(null)
@@ -160,8 +167,11 @@ export function useStatsWorker(): UseStatsWorkerReturn {
           pendingPromises.current.delete(messageId)
           timeoutsRef.current.delete(messageId)
           reject(new Error('Worker timeout'))
-          isBusyRef.current = false
-          setIsBusy(false)
+          pendingCountRef.current = Math.max(0, pendingCountRef.current - 1)
+          if (pendingCountRef.current === 0) {
+            isBusyRef.current = false
+            setIsBusy(false)
+          }
         }
       }, 30000)
       timeoutsRef.current.set(messageId, timeoutId)

@@ -11,6 +11,7 @@ import { STORAGE_KEYS } from '../../constants/storageKeys'
 import { APP_VERSION } from '../../constants/version'
 import { getFromStorageAsArray } from '../../utils/storage'
 import { logger } from '../../utils/logger'
+import type { View } from '../../hooks/useGameMode'
 
 type AdminTab = 'overview' | 'texts' | 'users' | 'challenges'
 
@@ -206,7 +207,7 @@ function AdminOverview() {
   )
 }
 
-export function AdminDashboard({ onClose, onNavigate }: { onClose: () => void; onNavigate?: (view: string) => void }) {
+export function AdminDashboard({ onClose, onNavigate }: { onClose: () => void; onNavigate?: (view: View) => void }) {
   const { t } = useAppTranslation()
   const [activeTab, setActiveTab] = useState<AdminTab>('overview')
   const { select } = useSelectedStudent()

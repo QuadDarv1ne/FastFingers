@@ -40,6 +40,7 @@ export function useTypingTimer({
 
   useEffect(() => {
     if (mode === 'timed' && !isActive) {
+      timeLeftRef.current = duration
       setTimeLeft(duration)
       timeExpiredRef.current = false
     }

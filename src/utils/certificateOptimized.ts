@@ -212,21 +212,25 @@ export async function generateCertificate(
 
   // Конвертация в Blob
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        reject(new Error('Failed to create certificate'))
-        return
-      }
-      if (download) {
-        const sanitizedName = (data.user.name || 'user').replace(/[^a-z0-9а-яё]/gi, '_')
-        const link = document.createElement('a')
-        link.download = `certificate-${sanitizedName}-${data.testType}.png`
-        link.href = URL.createObjectURL(blob)
-        link.click()
-        URL.revokeObjectURL(link.href)
-      }
-      resolve(blob)
-    }, 'image/png', 0.95)
+    try {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error('Failed to create certificate'))
+          return
+        }
+        if (download) {
+          const sanitizedName = (data.user.name || 'user').replace(/[^a-z0-9а-яё]/gi, '_')
+          const link = document.createElement('a')
+          link.download = `certificate-${sanitizedName}-${data.testType}.png`
+          link.href = URL.createObjectURL(blob)
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(link.href), 100)
+        }
+        resolve(blob)
+      }, 'image/png', 0.95)
+    } catch (error) {
+      reject(error instanceof Error ? error : new Error('Failed to convert canvas to blob'))
+    }
   })
 }
 

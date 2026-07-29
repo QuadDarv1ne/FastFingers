@@ -8,7 +8,7 @@ export interface HotkeyOptions {
 }
 
 function normalizeKey(key: string): string {
-  return key.toLowerCase().replace(/key|digit|numpad/g, '')
+  return key.toLowerCase().replace(/^(key|digit|numpad)/, '')
 }
 
 function getEventModifiers(e: KeyboardEvent): string[] {

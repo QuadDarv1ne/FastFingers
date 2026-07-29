@@ -387,22 +387,24 @@ export const StudentAnalyticsPage = memo(function StudentAnalyticsPage({ onBack 
         <div className="glass rounded-xl p-6">
           <h3 className="text-lg font-semibold text-white mb-4">{t('admin.studentAnalytics.wpmDistribution')}</h3>
           <div className="space-y-2">
-            {wpmDistribution.map(r => {
+            {(() => {
               const maxCount = wpmDistribution.reduce((m, d) => Math.max(m, d.count), 1)
-              const width = (r.count / maxCount) * 100
-              return (
-                <div key={r.label} className="flex items-center gap-3">
-                  <span className="text-xs text-dark-400 w-12 text-right">{r.label}</span>
-                  <div className="flex-1 h-5 bg-dark-800/50 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-primary-600 to-primary-400 rounded-full transition-all"
-                      style={{ width: `${width}%` }}
-                    />
+              return wpmDistribution.map(r => {
+                const width = (r.count / maxCount) * 100
+                return (
+                  <div key={r.label} className="flex items-center gap-3">
+                    <span className="text-xs text-dark-400 w-12 text-right">{r.label}</span>
+                    <div className="flex-1 h-5 bg-dark-800/50 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-primary-600 to-primary-400 rounded-full transition-all"
+                        style={{ width: `${width}%` }}
+                      />
+                    </div>
+                    <span className="text-xs text-white w-8">{r.count}</span>
                   </div>
-                  <span className="text-xs text-white w-8">{r.count}</span>
-                </div>
-              )
-            })}
+                )
+              })
+            })()}
           </div>
         </div>
 

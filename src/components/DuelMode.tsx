@@ -266,6 +266,8 @@ export const DuelMode = memo(function DuelMode({ onExit, onComplete, sound }: Du
     } catch (err) {
       logger.error('Error completing duel:', err)
       showToast(t('error.duelFailed'), 'error', 5000)
+      onComplete(stats)
+      setDuelState('completed')
     }
   }, [opponentWpm, opponentAccuracy, completeDuel, onComplete, showToast, t])
 

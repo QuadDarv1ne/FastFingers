@@ -165,14 +165,14 @@ export function AchievementsPanel({ onClose, stats }: AchievementsPanelProps) {
             <div className="flex items-center justify-between text-sm mb-2">
               <span className="text-dark-400">{t('stats.progress')}</span>
               <span className="font-semibold">
-                {Math.round((unlockedAchievements.length / achievements.length) * 100)}%
+                {achievements.length > 0 ? Math.round((unlockedAchievements.length / achievements.length) * 100) : 0}%
               </span>
             </div>
             <div className="w-full h-3 bg-dark-800 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 transition-all duration-500"
                 style={{
-                  width: `${(unlockedAchievements.length / achievements.length) * 100}%`,
+                  width: `${achievements.length > 0 ? (unlockedAchievements.length / achievements.length) * 100 : 0}%`,
                 }}
               />
             </div>

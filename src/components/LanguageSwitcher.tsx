@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useMemo, memo } from 'react'
+import { useState, useCallback, useRef, useMemo, memo, useEffect } from 'react'
 import { changeLanguage, getCurrentLanguage, useAppTranslation } from '../i18n/config'
 import { useClickOutside } from '@hooks/useClickOutside'
 import type { SupportedLanguage } from '../i18n/config'
@@ -24,7 +24,9 @@ function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
   const { t } = useAppTranslation()
   const currentLang = getCurrentLanguage()
   const [isOpen, setIsOpen] = useState(false)
+  const [focusIndex, setFocusIndex] = useState(-1)
   const ref = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
 
   useClickOutside(ref, () => setIsOpen(false))
 
@@ -37,15 +39,56 @@ function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
     [onLanguageChange]
   )
 
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (!isOpen) return
+
+      switch (e.key) {
+        case 'Escape':
+          e.preventDefault()
+          setIsOpen(false)
+          setFocusIndex(-1)
+          break
+        case 'ArrowDown':
+          e.preventDefault()
+          setFocusIndex(prev => (prev + 1) % LANGUAGES.length)
+          break
+        case 'ArrowUp':
+          e.preventDefault()
+          setFocusIndex(prev => (prev - 1 + LANGUAGES.length) % LANGUAGES.length)
+          break
+        case 'Enter':
+        case ' ':
+          e.preventDefault()
+          const lang = LANGUAGES[focusIndex]
+          if (lang) {
+            handleLanguageChange(lang.code)
+          }
+          break
+      }
+    },
+    [isOpen, focusIndex, handleLanguageChange]
+  )
+
+  useEffect(() => {
+    if (isOpen && focusIndex >= 0 && listRef.current) {
+      const items = listRef.current.querySelectorAll<HTMLElement>('[role="option"]')
+      items[focusIndex]?.focus()
+    }
+  }, [isOpen, focusIndex])
+
   const currentFlag = useMemo(() => 
     LANGUAGES.find((l) => l.code === currentLang)?.flag,
     [currentLang]
   )
 
-  const languageItems = useMemo(() => 
-    LANGUAGES.map((lang) => (
+  const languageItems = useMemo(() =>
+    LANGUAGES.map((lang, index) => (
       <button
         key={lang.code}
+        role="option"
+        aria-selected={currentLang === lang.code}
+        tabIndex={focusIndex === index ? 0 : -1}
         onClick={() => handleLanguageChange(lang.code)}
         className={`w-full px-4 py-2.5 text-sm text-left hover:bg-dark-800/50 rounded-lg transition-all font-medium flex items-center gap-3 ${
           currentLang === lang.code ? 'bg-dark-800/50 text-primary-400' : 'text-dark-300'
@@ -64,16 +107,17 @@ function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
         )}
       </button>
     )),
-    [currentLang, handleLanguageChange]
+    [currentLang, handleLanguageChange, focusIndex]
   )
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative" ref={ref} onKeyDown={handleKeyDown} role="none">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="px-3 py-2 sm:py-2 rounded-lg bg-dark-800 hover:bg-dark-700 text-dark-300 hover:text-white transition-all flex items-center gap-2 text-sm font-medium touch-manipulation active:scale-95"
         aria-label={t('misc.selectLanguage')}
         aria-expanded={isOpen}
+        aria-haspopup="listbox"
       >
         <span className="text-lg">{currentFlag}</span>
         <span className="hidden sm:inline">{currentLang.toUpperCase()}</span>
@@ -83,7 +127,12 @@ function LanguageSwitcher({ onLanguageChange }: LanguageSwitcherProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 card p-2 z-50 min-w-[180px] sm:min-w-[140px] animate-scale-in shadow-xl border border-dark-700 max-h-80 overflow-y-auto">
+        <div
+          ref={listRef}
+          role="listbox"
+          aria-label={t('misc.selectLanguage')}
+          className="absolute right-0 top-full mt-2 card p-2 z-50 min-w-[180px] sm:min-w-[140px] animate-scale-in shadow-xl border border-dark-700 max-h-80 overflow-y-auto"
+        >
           {languageItems}
         </div>
       )}

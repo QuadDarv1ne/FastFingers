@@ -43,7 +43,15 @@ export class AuthError extends Error {
    * Create error from API response
    */
   static fromApiError(code: string, message: string, field?: string): AuthError {
-    const errorCode = code as AuthErrorCode
+    const VALID_CODES: AuthErrorCode[] = [
+      'invalid-email', 'weak-password', 'password-mismatch', 'locked-out',
+      'terms-not-accepted', 'email-in-use', 'user-not-found', 'wrong-password',
+      'email-not-confirmed', 'invalid-token', 'token-expired', 'unauthorized',
+      'network-error', 'crypto-unavailable', 'unknown',
+    ]
+    const errorCode: AuthErrorCode = VALID_CODES.includes(code as AuthErrorCode)
+      ? (code as AuthErrorCode)
+      : 'unknown'
     return new AuthError(errorCode, message, field)
   }
 }

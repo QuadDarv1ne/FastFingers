@@ -24,7 +24,7 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
 
   useEffect(() => {
     const listener = (event: MouseEvent | TouchEvent) => {
-      if (!ref?.current || ref.current.contains(event.target as Node)) {
+      if (!ref?.current || !event.target || ref.current.contains(event.target as Node)) {
         return
       }
       handlerRef.current(event)

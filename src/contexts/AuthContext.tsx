@@ -271,8 +271,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [state.user]);
 
+  const { user, isAuthenticated, isLoading, error } = state;
+
   const contextValue = useMemo<AuthContextType>(() => ({
-    ...state,
+    user,
+    isAuthenticated,
+    isLoading,
+    error,
     login,
     register,
     logout,
@@ -283,7 +288,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refreshUser,
     isActionPending,
     lastResetToken,
-  }), [state, login, register, logout, resetPassword, confirmPasswordReset, updateUserStats, clearError, refreshUser, isActionPending, lastResetToken]);
+  }), [user, isAuthenticated, isLoading, error, login, register, logout, resetPassword, confirmPasswordReset, updateUserStats, clearError, refreshUser, isActionPending, lastResetToken]);
 
   return (
     <AuthContext.Provider value={contextValue}>

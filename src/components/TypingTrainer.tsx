@@ -74,6 +74,7 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [selectedDifficulty, setSelectedDifficulty] = useState<number>(5)
   const [isFocused, setIsFocused] = useState(false)
+  const [tick, setTick] = useState(0) // force re-render for live WPM
 
   const inputRef = useRef<HTMLInputElement>(null)
   const textContainerRef = useRef<HTMLDivElement>(null)
@@ -91,7 +92,9 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
     const elapsed = (Date.now() - startTime) / 1000 / 60
     if (elapsed <= 0) return 0
     return Math.round((currentIndex / 5) / elapsed)
-  }, [currentIndex, startTime])
+  // tick forces recalculation every second while typing
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, startTime, tick])
 
   const accuracy = useMemo(() => {
     if (inputResults.length === 0) return 100
@@ -183,6 +186,15 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
       if (blurTimerRef.current) clearTimeout(blurTimerRef.current)
     }
   }, [])
+
+  // Live WPM update: tick every second while typing is active
+  useEffect(() => {
+    if (!startTime || isComplete) return
+    const interval = window.setInterval(() => {
+      setTick(t => t + 1)
+    }, 1000)
+    return () => window.clearInterval(interval)
+  }, [startTime, isComplete])
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     if (isComplete) return

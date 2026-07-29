@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
 let trapCount = 0
-let savedOverflow: string | null = null
+let initialOverflow: string | null = null
 
 function lockBodyScroll(): () => void {
   if (trapCount === 0) {
-    savedOverflow = document.body.style.overflow
+    initialOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
   }
   trapCount++
@@ -14,8 +14,8 @@ function lockBodyScroll(): () => void {
   return () => {
     trapCount--
     if (trapCount === 0) {
-      document.body.style.overflow = savedOverflow ?? ''
-      savedOverflow = null
+      document.body.style.overflow = initialOverflow ?? ''
+      initialOverflow = null
     }
   }
 }

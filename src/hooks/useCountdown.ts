@@ -64,6 +64,7 @@ export function useCountdown({ onComplete }: UseCountdownOptions) {
       clearInterval(intervalRef.current)
       intervalRef.current = null
     }
+    completedRef.current = false
     setCountdown(null)
   }, [])
 
