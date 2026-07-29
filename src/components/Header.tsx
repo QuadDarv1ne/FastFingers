@@ -39,6 +39,7 @@ export const Header = memo(function Header({ level, xp, xpToNextLevel, onProfile
   const [showSettings, setShowSettings] = useState(false)
   const settingsRef = useRef<HTMLDivElement>(null)
   const handleClickOutside = useCallback(() => setShowSettings(false), [])
+  const toggleSettings = useCallback(() => setShowSettings(prev => !prev), [])
 
   useClickOutside(settingsRef, handleClickOutside)
 
@@ -125,7 +126,7 @@ export const Header = memo(function Header({ level, xp, xpToNextLevel, onProfile
             {/* Settings dropdown */}
             <div className="relative" ref={settingsRef}>
               <motion.button
-                onClick={() => setShowSettings(!showSettings)}
+                onClick={toggleSettings}
                 className="p-2 rounded-lg bg-dark-800/60 hover:bg-dark-700/60 text-dark-400 hover:text-white transition-all"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.93 }}

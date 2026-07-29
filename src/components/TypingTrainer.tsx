@@ -87,6 +87,39 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
 
   useFocusTrap(completionRef, isComplete)
 
+  const handleTextContainerClick = useCallback(() => {
+    inputRef.current?.focus({ preventScroll: true })
+    setIsFocused(true)
+  }, [])
+  const handleTextContainerKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      inputRef.current?.focus({ preventScroll: true })
+      setIsFocused(true)
+    }
+  }, [])
+  const handleTextContainerMouseEnter = useCallback(() => {
+    if (!isComplete && inputRef.current) {
+      inputRef.current.focus({ preventScroll: true })
+    }
+  }, [isComplete])
+  const handleInputFocus = useCallback(() => {
+    setIsFocused(true)
+    if (isComplete) return
+    if (blurTimerRef.current) {
+      clearTimeout(blurTimerRef.current)
+      blurTimerRef.current = null
+    }
+  }, [isComplete])
+  const handleInputBlur = useCallback(() => {
+    setIsFocused(false)
+    if (isComplete) return
+    if (blurTimerRef.current) clearTimeout(blurTimerRef.current)
+    blurTimerRef.current = setTimeout(() => {
+      inputRef.current?.focus({ preventScroll: true })
+      blurTimerRef.current = null
+    }, 100)
+  }, [isComplete])
+
   const wpm = useMemo(() => {
     if (!startTime || currentIndex === 0) return 0
     const elapsed = (Date.now() - startTime) / 1000 / 60
@@ -417,11 +450,8 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
       {/* Text area — with animated focus glow */}
       <div
         ref={textContainerRef}
-        onClick={() => {
-          inputRef.current?.focus({ preventScroll: true })
-          setIsFocused(true)
-        }}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { inputRef.current?.focus({ preventScroll: true }); setIsFocused(true) } }}
+        onClick={handleTextContainerClick}
+        onKeyDown={handleTextContainerKeyDown}
         role="button"
         tabIndex={0}
         className={`relative glass rounded-2xl p-5 sm:p-6 cursor-text min-h-[220px] sm:min-h-[260px] transition-all duration-300 outline-none ${
@@ -429,7 +459,7 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
             ? 'ring-2 ring-primary-500/40 shadow-lg shadow-primary-500/15 border-primary-500/40'
             : 'ring-0 shadow-sm border-dark-700/50 hover:border-dark-600/50'
         }`}
-        onMouseEnter={() => !isComplete && inputRef.current?.focus({ preventScroll: true })}
+        onMouseEnter={handleTextContainerMouseEnter}
       >
         {/* Focus hint */}
         {!isFocused && !isComplete && (
@@ -448,23 +478,8 @@ export const TypingTrainer = memo<TypingTrainerProps>(function TypingTrainer({
           className="sr-only"
           onKeyDown={handleKeyDown}
           readOnly
-          onFocus={() => {
-            setIsFocused(true)
-            if (isComplete) return
-            if (blurTimerRef.current) {
-              clearTimeout(blurTimerRef.current)
-              blurTimerRef.current = null
-            }
-          }}
-          onBlur={() => {
-            setIsFocused(false)
-            if (isComplete) return
-            if (blurTimerRef.current) clearTimeout(blurTimerRef.current)
-            blurTimerRef.current = setTimeout(() => {
-              inputRef.current?.focus({ preventScroll: true })
-              blurTimerRef.current = null
-            }, 100)
-          }}
+          onFocus={handleInputFocus}
+          onBlur={handleInputBlur}
           disabled={isComplete}
           aria-label={t('trainer.aria.inputField')}
           autoComplete="off"

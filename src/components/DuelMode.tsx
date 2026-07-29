@@ -58,6 +58,7 @@ export const DuelMode = memo(function DuelMode({ onExit, onComplete, sound }: Du
 
   const [duelState, setDuelState] = useState<DuelState>('lobby')
   const [duration, setDuration] = useState<DuelDuration>(60)
+  const handleDurationClick = useCallback((d: DuelDuration) => setDuration(d), [])
   const [betAmount, setBetAmount] = useState(0)
   const [currentDuel, setCurrentDuel] = useState<DuelChallenge | null>(null)
   const [opponentWpm, setOpponentWpm] = useState(0)
@@ -406,7 +407,7 @@ export const DuelMode = memo(function DuelMode({ onExit, onComplete, sound }: Du
               {DURATION_OPTIONS.map((d) => (
                 <button
                   key={d}
-                  onClick={() => setDuration(d)}
+                  onClick={() => handleDurationClick(d)}
                   className={`flex-1 px-4 py-3 rounded-lg font-medium transition-all ${
                     duration === d
                       ? 'bg-primary-600 text-white'

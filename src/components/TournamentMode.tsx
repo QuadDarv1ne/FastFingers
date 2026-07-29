@@ -56,6 +56,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
   const [isLoading, setIsLoading] = useState(true)
   const [showBracket, setShowBracket] = useState(false)
   const [matchResult, setMatchResult] = useState<TypingStats | null>(null)
+  const handleCloseBracket = useCallback(() => setShowBracket(false), [])
   const [activeMatch, setActiveMatch] = useState<{
     opponent: TournamentParticipant
     text: string
@@ -401,7 +402,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
       <TournamentBracket
         tournament={selectedTournament}
         participants={participants}
-        onBack={() => setShowBracket(false)}
+        onBack={handleCloseBracket}
         onExit={onExit}
       />
     )

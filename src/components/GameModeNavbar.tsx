@@ -1,4 +1,4 @@
-import { memo, useMemo, Suspense, lazy } from 'react'
+import { memo, useMemo, useCallback, Suspense, lazy } from 'react'
 import { ModeButton } from './ui/ModeButton'
 import { SpeedTestDropdown } from './ui/SpeedTestDropdown'
 import LoadingFallback from './LoadingFallback'
@@ -69,6 +69,10 @@ export const GameModeNavbar = memo(function GameModeNavbar({
     { view: 'learning' as const, icon: '📚', label: t('nav.learning'), title: t('nav.learning') },
   ], [t])
 
+  const handleGameModeClick = useCallback((mode: GameMode) => onGameModeClick(mode), [onGameModeClick])
+  const handleViewClick = useCallback((view: View) => onViewClick(view), [onViewClick])
+  const handleAdminClick = useCallback(() => onViewClick('admin'), [onViewClick])
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <nav className="glass rounded-xl overflow-x-auto scrollbar-none px-1.5 py-1 shadow-sm" aria-label={t('modes.select')}>
@@ -109,7 +113,7 @@ export const GameModeNavbar = memo(function GameModeNavbar({
             <ModeButton
               key={b.mode}
               isActive={gameMode === b.mode}
-              onClick={() => onGameModeClick(b.mode)}
+              onClick={() => handleGameModeClick(b.mode)}
               icon={b.icon}
               label={b.label}
               title={b.title}
@@ -123,7 +127,7 @@ export const GameModeNavbar = memo(function GameModeNavbar({
             <ModeButton
               key={b.view}
               isActive={view === b.view}
-              onClick={() => onViewClick(b.view)}
+              onClick={() => handleViewClick(b.view)}
               icon={b.icon}
               label={b.label}
               title={b.title}
@@ -132,7 +136,7 @@ export const GameModeNavbar = memo(function GameModeNavbar({
           {userRole === 'admin' && (
             <ModeButton
               isActive={view === 'admin'}
-              onClick={() => onViewClick('admin')}
+              onClick={handleAdminClick}
               icon="⚙️"
               label={t('label.admin', 'Admin')}
               title={t('tooltip.admin')}
