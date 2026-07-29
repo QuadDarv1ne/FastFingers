@@ -100,7 +100,7 @@ export const PWAInstallPrompt = memo<PWAInstallPromptProps>(function PWAInstallP
               className="text-dark-500 hover:text-white transition-colors p-1"
               aria-label={t('action.close')}
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

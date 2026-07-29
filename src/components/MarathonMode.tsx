@@ -13,6 +13,7 @@ import { useTypingGame } from '@hooks/useTypingGame'
 import { useTypingKeyDown } from '../hooks/useTypingKeyDown'
 import { useToast } from '@contexts/ToastContext'
 import { useAppTranslation } from '../i18n/config'
+import { getAccuracyColorClass } from '../utils/stats'
 import { useCountdown } from '@hooks/useCountdown'
 import { TypingTextDisplay } from './ui/TypingTextDisplay'
 import { CountdownOverlay } from './ui/CountdownOverlay'
@@ -259,7 +260,7 @@ export const MarathonMode = memo(function MarathonMode({ onExit, onComplete, sou
         </div>
         <div className="bg-dark-800 rounded-lg p-3 text-center">
           <p className="text-xs text-dark-400">{t('common.accuracy')}</p>
-          <p className={`text-2xl font-bold ${accuracy >= 95 ? 'text-success' : accuracy >= 80 ? 'text-yellow-400' : 'text-error'}`} aria-live="polite">
+          <p className={`text-2xl font-bold ${getAccuracyColorClass(accuracy)}`} aria-live="polite">
             {accuracy}%
           </p>
         </div>

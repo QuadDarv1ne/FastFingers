@@ -148,6 +148,15 @@ export function updateKeyHeatmap(
   }
 }
 
+const ACCURACY_EXCELLENT = 95
+const ACCURACY_GOOD_CSS = 85
+
+export function getAccuracyColorClass(accuracy: number): string {
+  if (accuracy >= ACCURACY_EXCELLENT) return 'text-green-400'
+  if (accuracy >= ACCURACY_GOOD_CSS) return 'text-yellow-400'
+  return 'text-red-400'
+}
+
 export function getHeatmapColor(accuracy: number): string {
   if (accuracy >= 95) return '#22c55e';
   if (accuracy >= 85) return '#84cc16';

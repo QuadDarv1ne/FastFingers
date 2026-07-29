@@ -10,6 +10,7 @@ import { useTypingKeyDown } from '../hooks/useTypingKeyDown'
 import { useToast } from '@contexts/ToastContext'
 import { CertificateGenerator } from './CertificateGenerator'
 import { useAppTranslation } from '../i18n/config'
+import { getAccuracyColorClass } from '../utils/stats'
 import { useCountdown } from '@hooks/useCountdown'
 import { TypingTextDisplay } from './ui/TypingTextDisplay'
 import { CountdownOverlay } from './ui/CountdownOverlay'
@@ -152,7 +153,7 @@ export const SprintMode = memo(function SprintMode({ duration, onExit, onComplet
         </div>
         <div className="bg-dark-800 rounded-lg p-4 text-center">
           <p className="text-sm text-dark-400">{t('common.accuracy')}</p>
-          <p className={`text-3xl font-bold ${accuracy >= 95 ? 'text-success' : accuracy >= 80 ? 'text-yellow-400' : 'text-error'}`} aria-live="polite">
+          <p className={`text-3xl font-bold ${getAccuracyColorClass(accuracy)}`} aria-live="polite">
             {accuracy}%
           </p>
         </div>
