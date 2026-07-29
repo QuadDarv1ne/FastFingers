@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTypingHistory } from './useTypingHistory'
-import i18n from 'i18next'
+import { useAppTranslation } from '../i18n/config'
 
 interface SessionData {
   id: string
@@ -48,6 +48,7 @@ interface WpmTrendData {
 export function useAdvancedStats() {
   const { history, getStatsForPeriod } = useTypingHistory()
   const { sessions } = history
+  const { i18n } = useAppTranslation()
 
   // Bucket sessions by date string for O(1) day lookup
   const sessionsByDate = useMemo(() => {
@@ -231,7 +232,7 @@ export function useAdvancedStats() {
     }
 
     return trend
-  }, [sessionsByDate])
+  }, [sessionsByDate, i18n.language])
 
   // Активность по дням недели
   const activityByDayOfWeek = useMemo(() => {
@@ -260,7 +261,7 @@ export function useAdvancedStats() {
     })
 
     return activity
-  }, [sessions])
+  }, [sessions, i18n.language])
 
   return {
     dailyStats,

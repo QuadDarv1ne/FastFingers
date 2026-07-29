@@ -229,7 +229,7 @@ describe('useTypingHistory', () => {
     expect(last1).toEqual({ avgWpm: 0, avgAccuracy: 0, bestWpm: 0, sessions: 0 })
   })
 
-  it('getBestSession: должен возвращать сессию с максимальным WPM', () => {
+  it('bestSession: должен возвращать сессию с максимальным WPM', () => {
     const daysAgo = (d: number) => new Date(Date.now() - d * 86400000).toISOString()
     const sessions = [
       { id: '1', date: daysAgo(3), wpm: 60, accuracy: 95, cpm: 300, errors: 3, duration: 120, xp: 50 },
@@ -242,16 +242,16 @@ describe('useTypingHistory', () => {
 
     const { result } = renderHook(() => useTypingHistory())
 
-    const best = result.current.getBestSession
+    const best = result.current.bestSession
     expect(best).not.toBeNull()
     expect(best?.wpm).toBe(80)
     expect(best?.id).toBe('2')
   })
 
-  it('getBestSession: должен возвращать null если нет сессий', () => {
+  it('bestSession: должен возвращать null если нет сессий', () => {
     const { result } = renderHook(() => useTypingHistory())
 
-    expect(result.current.getBestSession).toBeNull()
+    expect(result.current.bestSession).toBeNull()
   })
 
   it('getRecentSessions: должен возвращать последние N сессий', () => {

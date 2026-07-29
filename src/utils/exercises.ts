@@ -316,12 +316,18 @@ export function getRandomExercises(count: number, category?: string, difficulty?
   const pool = filterExercises({ category, difficulty, layout })
   const shuffled: Exercise[] = []
   const indices: number[] = pool.map((_, i) => i)
-  // Fisher-Yates shuffle
+  // Fisher-Yates shuffle (swap-pop for O(1) removal)
   while (indices.length > 0 && shuffled.length < count) {
     const randomIdx = Math.floor(Math.random() * indices.length)
-    const exercise = pool[randomIdx]
+    const lastIdx = indices.length - 1
+    const poolIdx = indices[randomIdx]
+    if (poolIdx === undefined) continue
+    const lastPoolVal = indices[lastIdx]
+    if (lastPoolVal === undefined) continue
+    const exercise = pool[poolIdx]
     if (exercise) shuffled.push(exercise)
-    indices.splice(randomIdx, 1)
+    indices[randomIdx] = lastPoolVal
+    indices.pop()
   }
   return shuffled
 }

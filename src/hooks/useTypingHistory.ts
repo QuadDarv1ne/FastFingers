@@ -36,7 +36,7 @@ interface UseTypingHistoryReturn {
   updateHeatmap: (key: string, isCorrect: boolean) => void
   clearHistory: () => void
   getStatsForPeriod: (days: number) => { avgWpm: number; avgAccuracy: number; bestWpm: number; sessions: number }
-  getBestSession: SessionData | null
+  bestSession: SessionData | null
   getRecentSessions: (count: number) => SessionData[]
 }
 
@@ -175,7 +175,7 @@ export function useTypingHistory(): UseTypingHistoryReturn {
     }
   }, [history.sessions])
 
-  const getBestSession = useMemo(() => {
+  const bestSession = useMemo(() => {
     if (history.sessions.length === 0) return null
     let best: SessionData | null = null
     for (const s of history.sessions) {
@@ -197,7 +197,7 @@ export function useTypingHistory(): UseTypingHistoryReturn {
     updateHeatmap,
     clearHistory,
     getStatsForPeriod,
-    getBestSession,
+    bestSession,
     getRecentSessions,
   }
 }
