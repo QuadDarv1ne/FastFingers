@@ -49,6 +49,11 @@ function loadHistory(): HistoryEntry[] {
 
 type SortField = 'name' | 'level' | 'xp' | 'wpm' | 'lastLogin' | 'createdAt'
 
+function SortIcon({ sortField, sortAsc, field }: { sortField: SortField; sortAsc: boolean; field: SortField }) {
+  if (sortField !== field) return <span className="text-dark-600 ml-1">⇅</span>
+  return <span className="text-primary-400 ml-1">{sortAsc ? '↑' : '↓'}</span>
+}
+
 interface UserAdminProps {
   onViewStudent?: (userId: string, userName: string) => void
 }
@@ -146,11 +151,6 @@ export function UserAdmin({ onViewStudent }: UserAdminProps) {
     }
   }
 
-  const SortIcon = ({ field }: { field: SortField }) => {
-    if (sortField !== field) return <span className="text-dark-600 ml-1">⇅</span>
-    return <span className="text-primary-400 ml-1">{sortAsc ? '↑' : '↓'}</span>
-  }
-
   return (
     <div className="space-y-4">
       {/* Search and sort */}
@@ -174,7 +174,7 @@ export function UserAdmin({ onViewStudent }: UserAdminProps) {
               }`}
             >
               {field === 'xp' ? 'XP' : field === 'wpm' ? 'WPM' : field === 'level' ? t('admin.sortLevel') : t('admin.sortLastLogin')}
-              <SortIcon field={field} />
+              <SortIcon sortField={sortField} sortAsc={sortAsc} field={field} />
             </button>
           ))}
         </div>

@@ -186,23 +186,9 @@ export const localAuthService = {
     }
   },
 
-  saveCurrentUser(user: User, remember: boolean) {
-    try {
-      const storage = remember ? localStorage : sessionStorage;
-      storage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
-    } catch {
-      logger.warn('Failed to save current user to storage');
-    }
-  },
+  saveCurrentUser,
 
-  removeCurrentUser() {
-    try {
-      localStorage.removeItem(CURRENT_USER_KEY);
-      sessionStorage.removeItem(CURRENT_USER_KEY);
-    } catch {
-      logger.warn('Failed to remove current user from storage');
-    }
-  },
+  removeCurrentUser,
 
   async register(credentials: RegisterCredentials): Promise<User> {
     const sanitizedEmail = sanitizeEmail(credentials.email);
