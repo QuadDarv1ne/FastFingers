@@ -69,7 +69,7 @@ export const calculateStreak = (lastDate: string | null, currentDate: string): S
 
 export const useProgressStore = create<ProgressState>()(
   persist(
-    (set, _get) => ({
+    (set) => ({
       sessions: [],
       totalXp: 0,
       level: 1,
