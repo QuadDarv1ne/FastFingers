@@ -2,6 +2,7 @@ import type { User, LoginCredentials, RegisterCredentials, PasswordResetRequest,
 import { AuthError, isValidEmail, isValidPassword, MIN_PASSWORD_LENGTH } from './authErrors';
 import { supabase } from './supabase';
 import { localAuthService } from './localAuthService';
+import { DEFAULT_USER_STATS, sanitizeEmail, sanitizeName } from './authUtils';
 
 
 const REGISTRATION_DELAY_MS = 500;
@@ -10,20 +11,6 @@ const PASSWORD_RESET_DELAY_MS = 400;
 const PROFILE_UPDATE_DELAY_MS = 300;
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-const sanitizeEmail = (email: string): string => email.trim().toLowerCase();
-const sanitizeName = (name: string): string => name.trim().replace(/\s+/g, ' ');
-
-const DEFAULT_USER_STATS = {
-  totalXp: 0,
-  level: 1,
-  bestWpm: 0,
-  bestAccuracy: 0,
-  totalWordsTyped: 0,
-  totalPracticeTime: 0,
-  currentStreak: 0,
-  longestStreak: 0,
-  completedChallenges: 0,
-};
 
 async function trySupabaseRegister(email: string, password: string, name: string): Promise<User | null> {
   if (!supabase) return null;
@@ -75,16 +62,7 @@ async function trySupabaseLogin(email: string, password: string): Promise<User |
   };
 }
 
-export const hashPassword = async (password: string, salt: string): Promise<string> => {
-  if (typeof crypto === 'undefined' || !crypto.subtle) {
-    throw new AuthError('crypto-unavailable', 'Web Crypto API is required but not available')
-  }
-  const encoder = new TextEncoder()
-  const data = encoder.encode(password + salt)
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-};
+export { hashPassword } from './authUtils';
 
 export const authService = {
   init() {

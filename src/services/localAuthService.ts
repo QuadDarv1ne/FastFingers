@@ -4,6 +4,7 @@ import { logger } from '../utils/logger';
 import { getFromStorageAsArray, setToStorageWithQuotaHandling } from '../utils/storage';
 import { generateId, generateShortId } from '../utils/id';
 import { STORAGE_KEYS } from '../constants/storageKeys';
+import { DEFAULT_USER_STATS, hashPassword, sanitizeEmail, sanitizeName } from './authUtils';
 
 const USERS_STORAGE_KEY = STORAGE_KEYS.USERS;
 const CURRENT_USER_KEY = STORAGE_KEYS.CURRENT_USER;
@@ -22,18 +23,6 @@ const generateSalt = (): string => {
   return generateId();
 };
 
-const DEFAULT_USER_STATS = {
-  totalXp: 0,
-  level: 1,
-  bestWpm: 0,
-  bestAccuracy: 0,
-  totalWordsTyped: 0,
-  totalPracticeTime: 0,
-  currentStreak: 0,
-  longestStreak: 0,
-  completedChallenges: 0,
-};
-
 type StoredUser = User & { password: string; salt: string };
 
 const findUserOrThrow = (users: StoredUser[], predicate: (u: StoredUser) => boolean): StoredUser => {
@@ -48,20 +37,6 @@ interface LoginAttempt {
   email: string;
   timestamp: number;
 }
-
-const sanitizeEmail = (email: string): string => email.trim().toLowerCase();
-const sanitizeName = (name: string): string => name.trim().replace(/\s+/g, ' ');
-
-const hashPassword = async (password: string, salt: string): Promise<string> => {
-  if (typeof crypto === 'undefined' || !crypto.subtle) {
-    throw new AuthError('crypto-unavailable', 'Web Crypto API is required but not available')
-  }
-  const encoder = new TextEncoder()
-  const data = encoder.encode(password + salt)
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-};
 
 const getUsers = (): StoredUser[] => {
   try {

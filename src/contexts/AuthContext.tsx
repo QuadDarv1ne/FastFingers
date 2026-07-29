@@ -268,6 +268,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ...prev,
         error: authError.message,
       }));
+      throw error;
     }
   }, [state.user]);
 

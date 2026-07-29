@@ -7,7 +7,6 @@
 import { useState, useCallback, useEffect, useRef, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAppTranslation } from '../i18n/config'
-import i18n from 'i18next'
 import { useAuth } from '@hooks/useAuth'
 import { useTypingGame } from '@hooks/useTypingGame'
 import { useTypingKeyDown } from '../hooks/useTypingKeyDown'
@@ -45,7 +44,7 @@ function getTournamentLabel(t: (key: string) => string, status: string): string 
 }
 
 export const TournamentMode = memo(function TournamentMode({ onExit, onComplete }: TournamentModeProps) {
-  const { t } = useAppTranslation()
+  const { t, i18n } = useAppTranslation()
   const { showToast } = useToast()
   const { user } = useAuth()
   const { client: supabase, isReady: supabaseReady } = useSupabase()
