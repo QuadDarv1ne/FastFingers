@@ -182,7 +182,7 @@ export const Stats = memo(function Stats({ progress, currentStats, onViewHistory
           color="yellow"
         />
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5" role="list">
           <AchievementBadge icon="🚀" title={t('notification.achievement')} description={`${t('common.wpm')} 10+`} unlocked={progress.bestWpm >= 10} />
           <AchievementBadge icon="⚡" title={t('mode.sprint')} description={`${t('common.wpm')} 40+`} unlocked={progress.bestWpm >= 40} />
           <AchievementBadge icon="🎯" title={t('common.accuracy')} description="95%" unlocked={progress.bestAccuracy >= 95} />

@@ -69,7 +69,7 @@ export function useAchievementStats(
     totalWords: progress.totalWordsTyped,
     totalSessions: history.totalSessions,
     currentStreak: progress.streak,
-    perfectSessions: history.sessions.filter(s => s.accuracy >= 99.99).length,
+    perfectSessions: history.sessions.filter(s => (s?.accuracy ?? 0) >= 99.99).length,
     ...counters,
     customExercisesCreated: customExercisesCount,
     level: progress.level,

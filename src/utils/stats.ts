@@ -9,8 +9,6 @@ import type {
   KeyHeatmapData,
 } from '../types'
 
-export type KeyHeatmap = KeyHeatmapData
-
 // Константы для calculateSessionXp
 const XP_PER_10_SECONDS = 1
 const XP_PERFECT_ACCURACY = 50
@@ -135,10 +133,10 @@ export function checkAchievement(
 }
 
 export function updateKeyHeatmap(
-  heatmap: KeyHeatmap,
+  heatmap: KeyHeatmapData,
   key: string,
   isCorrect: boolean
-): KeyHeatmap {
+): KeyHeatmapData {
   const existing = heatmap[key]
   const total = (existing?.total ?? 0) + 1
   const errors = (existing?.errors ?? 0) + (isCorrect ? 0 : 1)

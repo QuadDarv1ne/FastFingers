@@ -172,17 +172,6 @@ export function getFromStorageAsObject<T extends Record<string, unknown>>(
 /**
  * Удалить значение из localStorage
  */
-export function removeFromStorage(key: string): void {
-  if (!isLocalStorageAvailable()) {
-    return
-  }
-  try {
-    localStorage.removeItem(key)
-  } catch (error) {
-    handleStorageError('removing from localStorage', key, error)
-  }
-}
-
 /**
  * Очистить всё localStorage
  */
@@ -237,3 +226,16 @@ export function getStorageSize(): number {
     return 0
   }
 }
+
+export function removeFromStorage(key: string): void {
+  if (!isLocalStorageAvailable()) {
+    return
+  }
+  try {
+    localStorage.removeItem(key)
+  } catch (error) {
+    handleStorageError('removing from localStorage', key, error)
+  }
+}
+
+

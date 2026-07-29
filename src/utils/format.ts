@@ -23,6 +23,14 @@ export function formatDurationLong(seconds: number): string {
   return formatDurationNum(safeSeconds)
 }
 
+export function formatTime(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds))
+  const mins = Math.floor(safe / 60)
+  const secs = safe % 60
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+}
+
+/** Return today's date as YYYY-MM-DD string in local timezone */
 export function formatDate(date: Date | string | number): string {
   try {
     const d = new Date(date)
@@ -54,14 +62,6 @@ export function calculateAge(birthDate: Date | string | number): number {
   }
 }
 
-export function formatTime(seconds: number): string {
-  const safe = Math.max(0, Math.floor(seconds))
-  const mins = Math.floor(safe / 60)
-  const secs = safe % 60
-  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
-}
-
-/** Return today's date as YYYY-MM-DD string in local timezone */
 export function getTodayDate(): string {
   const now = new Date()
   const year = now.getFullYear()

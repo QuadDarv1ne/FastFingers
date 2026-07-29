@@ -358,42 +358,50 @@ function AppContent() {
             </Suspense>
           </div>
 
-          <AppSidebar
-            settings={settings}
-            currentStats={currentStats}
-            progress={progress}
-            challengeStats={challengeStats}
-            streak={streak.current}
-            onSettingChange={updateSetting}
-            onViewHistory={handleViewHistory}
-            onViewAchievements={handleViewAchievements}
-            onShowStreakRewards={handleShowStreakRewards}
-          />
+          <ErrorBoundary key="sidebar" fallback={
+            <div className="card p-4 text-center">
+              <p className="text-dark-400 text-sm">Failed to load sidebar</p>
+            </div>
+          }>
+            <AppSidebar
+              settings={settings}
+              currentStats={currentStats}
+              progress={progress}
+              challengeStats={challengeStats}
+              streak={streak.current}
+              onSettingChange={updateSetting}
+              onViewHistory={handleViewHistory}
+              onViewAchievements={handleViewAchievements}
+              onShowStreakRewards={handleShowStreakRewards}
+            />
+          </ErrorBoundary>
         </div>
       </main>
 
-      <AppOverlays
-        showOnboarding={showOnboarding}
-        showAchievements={showAchievements}
-        showSessionSummary={showSessionSummary}
-        showStreakRewards={showStreakRewards}
-        showProfile={showProfile}
-        showGoals={showGoals}
-        achievementStats={achievementStats}
-        currentStats={currentStats}
-        lastSessionXp={lastSessionXp}
-        streakCurrent={streak.current}
-        totalSessions={history.totalSessions}
-        progress={progress}
-        onOnboardingComplete={handleOnboardingComplete}
-        onCloseAchievements={handleCloseAchievements}
-        onCloseSessionSummary={handleCloseSessionSummary}
-        onCloseStreakRewards={handleCloseStreakRewards}
-        onCloseProfile={handleCloseProfile}
-        onCloseGoals={handleCloseGoals}
-        onSessionRetry={handleSessionRetry}
-        onNavigate={handleNavigate}
-      />
+      <ErrorBoundary key="overlays">
+        <AppOverlays
+          showOnboarding={showOnboarding}
+          showAchievements={showAchievements}
+          showSessionSummary={showSessionSummary}
+          showStreakRewards={showStreakRewards}
+          showProfile={showProfile}
+          showGoals={showGoals}
+          achievementStats={achievementStats}
+          currentStats={currentStats}
+          lastSessionXp={lastSessionXp}
+          streakCurrent={streak.current}
+          totalSessions={history.totalSessions}
+          progress={progress}
+          onOnboardingComplete={handleOnboardingComplete}
+          onCloseAchievements={handleCloseAchievements}
+          onCloseSessionSummary={handleCloseSessionSummary}
+          onCloseStreakRewards={handleCloseStreakRewards}
+          onCloseProfile={handleCloseProfile}
+          onCloseGoals={handleCloseGoals}
+          onSessionRetry={handleSessionRetry}
+          onNavigate={handleNavigate}
+        />
+      </ErrorBoundary>
 
       <PWAInstallPrompt />
       <CookieConsentBanner />
@@ -409,7 +417,9 @@ function App() {
         <NotificationProvider>
           <ToastProvider>
             <AppContent />
-            <ToastContainer />
+            <ErrorBoundary key="toast">
+              <ToastContainer />
+            </ErrorBoundary>
           </ToastProvider>
         </NotificationProvider>
       </AuthProvider>

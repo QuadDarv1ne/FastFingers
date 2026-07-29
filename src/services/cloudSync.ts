@@ -221,11 +221,11 @@ function _saveSessionToLocal(stats: TypingStats, xp: number) {
         // Backwards compatibility: migrate old array format
         sessions = parsed
         totalSessions = parsed.length
-      } else if (parsed && typeof parsed === 'object') {
-        sessions = parsed.sessions || []
-        totalSessions = parsed.totalSessions || 0
-        totalTime = parsed.totalTime || 0
-        heatmap = parsed.heatmap || {}
+      } else       if (parsed && typeof parsed === 'object') {
+        sessions = Array.isArray(parsed.sessions) ? parsed.sessions : []
+        totalSessions = typeof parsed.totalSessions === 'number' ? parsed.totalSessions : 0
+        totalTime = typeof parsed.totalTime === 'number' ? parsed.totalTime : 0
+        heatmap = parsed.heatmap && typeof parsed.heatmap === 'object' && !Array.isArray(parsed.heatmap) ? parsed.heatmap : {}
       }
     }
 
