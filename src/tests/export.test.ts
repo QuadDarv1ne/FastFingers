@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { convertToCSV, downloadCSV, type ExportData } from '../utils/export'
+import { convertToCSV, downloadCSV } from '../utils/export'
+import type { ExportData } from '../utils/export'
 
 describe('export utils', () => {
   const mockData: ExportData[] = [

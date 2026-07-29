@@ -1,4 +1,5 @@
-import { memo, type ReactNode } from 'react'
+import { memo } from 'react'
+import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import type { UserProgress, TypingStats as TypingStatsType } from '../types'
 import { formatDuration } from '../utils/number'

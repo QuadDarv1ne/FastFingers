@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { cloudSyncService, type CloudSave } from './cloudSyncService'
+import { cloudSyncService } from './cloudSyncService'
+import type { CloudSave } from './cloudSyncService'
 import type { User, UserStats } from '../types/auth'
 
 vi.mock('./supabase', () => ({

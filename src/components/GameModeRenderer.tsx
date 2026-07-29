@@ -5,7 +5,8 @@
  * @copyright 2025-2026 Dupley Maxim Igorevich
  */
 
-import { type ReactNode, lazy, Suspense, useCallback, memo } from 'react'
+import { lazy, Suspense, useCallback, memo } from 'react'
+import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ErrorBoundary } from './ErrorBoundary'
 import { useTypingSound } from '../hooks/useTypingSound'
