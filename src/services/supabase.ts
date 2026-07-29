@@ -39,4 +39,11 @@ export const supabase = supabaseUrl && supabaseAnonKey && isValidUrl(supabaseUrl
     })
   : null
 
+export function requireSupabase(): NonNullable<typeof supabase> {
+  if (!supabase) {
+    throw new Error('Supabase not configured')
+  }
+  return supabase
+}
+
 export type { User as SupabaseUser, Session } from '@supabase/supabase-js'

@@ -1,19 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { supabase } from '../services/supabase'
+import { requireSupabase } from '../services/supabase'
 import { createScopedLogger } from '../utils/logger'
 
 const logger = createScopedLogger('useLeaderboard')
-
-/**
- * Throws if Supabase is not configured.
- * Use inside queryFn/mutationFn to fail fast when credentials are missing.
- */
-function requireSupabase() {
-  if (!supabase) {
-    throw new Error('Supabase not configured')
-  }
-  return supabase
-}
 
 export interface DuelsData {
   id: string
