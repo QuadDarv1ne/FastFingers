@@ -4,6 +4,18 @@ import userEvent from '@testing-library/user-event'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { ToastProvider } from '@contexts/ToastContext'
 
+vi.mock('../i18n/config', () => ({
+  useAppTranslation: () => ({
+    t: (key: string) => {
+      const translations: Record<string, string> = {
+        'misc.theme': 'Тема',
+        'misc.themeAuto': 'Авто',
+      }
+      return translations[key] || key
+    },
+  }),
+}))
+
 function renderWithToast(ui: React.ReactElement) {
   return render(<ToastProvider>{ui}</ToastProvider>)
 }

@@ -157,7 +157,7 @@ export const LearningMode = memo(function LearningMode({ onClose, onStartLesson 
                 onClick={() => setSelectedLesson(null)}
                 className="mb-4 text-sm text-dark-400 hover:text-white transition-colors flex items-center gap-2"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
                 {t('learning.backToLessons')}

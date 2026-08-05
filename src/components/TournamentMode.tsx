@@ -347,7 +347,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
             className="p-2 hover:bg-dark-800 rounded-lg transition-colors"
             aria-label={t('action.close')}
           >
-            <svg className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -424,7 +424,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
           title={t('action.exit')}
           aria-label={t('action.exit')}
         >
-          <svg className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -438,7 +438,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
         </div>
       ) : tournaments.length === 0 ? (
         <div className="text-center py-12">
-          <svg className="w-16 h-16 text-dark-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-16 h-16 text-dark-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
           </svg>
           <p className="text-dark-400">{t('tournament.noTournaments')}</p>
@@ -519,7 +519,7 @@ export const TournamentMode = memo(function TournamentMode({ onExit, onComplete 
                 className="p-1 hover:bg-dark-700 rounded transition-colors"
                 aria-label={t('action.close')}
               >
-                <svg className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-5 h-5 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>

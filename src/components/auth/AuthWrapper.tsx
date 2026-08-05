@@ -88,7 +88,7 @@ export function AuthWrapper({ onSuccess }: AuthWrapperProps) {
         {/* Логотип */}
         <div className="text-center mt-8">
           <div className="flex items-center justify-center gap-2.5 mb-1.5">
-            <svg className="w-7 h-7 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-7 h-7 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
             </svg>
             <span className="text-lg font-semibold tracking-tight text-dark-200">FastFingers</span>
