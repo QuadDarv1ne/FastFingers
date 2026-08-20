@@ -7,7 +7,7 @@
 import { useState, useCallback, useRef } from 'react'
 import type { TypingStats } from '../types'
 import {
-  AdaptiveDifficultyState,
+  type AdaptiveDifficultyState,
   createAdaptiveState,
   evaluateSession,
   updateAdaptiveState,

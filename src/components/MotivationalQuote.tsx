@@ -1,6 +1,6 @@
 import { useState, useEffect, memo } from 'react'
 import { useAppTranslation } from '../i18n/config'
-import { Quote, getRandomQuote, getCategoryLabel } from '../constants/quotes'
+import { type Quote, getRandomQuote, getCategoryLabel } from '../constants/quotes'
 
 interface MotivationalQuoteProps {
   category?: Quote['category']

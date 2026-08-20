@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { ThemeColor, applyTheme, ThemeColors } from '../utils/themes'
+import { type ThemeColor, applyTheme, type ThemeColors } from '../utils/themes'
 import type { FontSize } from '../types'
 import { safeExecute } from '../utils/logger'
 import { STORAGE_KEYS } from '../constants/storageKeys'
